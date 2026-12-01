@@ -1,0 +1,94 @@
+<misterromdescription>
+    <name>Time Tunnel</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Time Tunnel</series>
+    <year>1982</year>
+    <manufacturer>Taito</manufacturer>
+    <category>Maze</category>
+
+    <setname>timetunl</setname>
+    <parent>timetunl</parent>
+    <mameversion>0289</mameversion>
+    <rbf>TaitoSJ</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>2-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>1</num_buttons>
+    <buttons names="Fire,-,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,Select,Start,R,L"/>
+
+    <switches default="3F,00,FF">
+        <dip name="Free Play" bits="2" ids="Off,On" values="1,0"/>
+        <dip name="Lives" bits="3,4" ids="3,4,5,6" values="3,2,1,0"/>
+        <dip name="Flip Screen" bits="6" ids="Off,On"/>
+        <dip name="Cabinet" bits="7" ids="Upright,Cocktail"/>
+        <dip name="Coin A" bits="8,11" ids="9C/1C,8C/1C,7C/1C,6C/1C,5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,1C/7C,1C/8C" values="15,14,13,12,11,10,9,8,0,1,2,3,4,5,6,7"/>
+        <dip name="Coin B" bits="12,15" ids="9C/1C,8C/1C,7C/1C,6C/1C,5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,1C/7C,1C/8C" values="15,14,13,12,11,10,9,8,0,1,2,3,4,5,6,7"/>
+        <dip name="Coinage Display" bits="20" ids="Coins/Credits,Insert Coin" values="1,0"/>
+        <dip name="Year Display" bits="21" ids="No,Yes"/>
+        <dip name="Hit Detection" bits="22" ids="Normal Game,No Hit" values="1,0"/>
+        <dip name="Coin Slots" bits="23" ids="A and B,A only" values="1,0"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="timetunl.zip">
+        <part crc="2e56d946" name="un01.69"/>
+        <part crc="f611d852" name="un02.68"/>
+        <part crc="144b5e7f" name="un03.67"/>
+        <part crc="b6767eba" name="un04.66"/>
+        <part crc="91e3c558" name="un05.65"/>
+        <part crc="af5a7d2a" name="un06.64"/>
+        <part crc="4ee50999" name="un07.55"/>
+        <part crc="97259b57" name="un08.54"/>
+        <part crc="771d0fb0" name="un09.53"/>
+        <part crc="8b6afad2" name="un10.52"/>
+        <part crc="dbf726c6" name="un19.70"/>
+        <part crc="3be4fed6" name="un11.1"/>
+        <part crc="2dee1cf3" name="un12.2"/>
+        <part crc="72b491a8" name="un13.3"/>
+        <part crc="5f695369" name="un14.4"/>
+        <part crc="001df94b" name="un15.5"/>
+        <part crc="e33b9019" name="un16.6"/>
+        <part crc="d66025b8" name="un17.7"/>
+        <part crc="e67ff377" name="un18.8"/>
+        <part repeat="0x3000">00</part>
+        <part crc="b833b5ea" name="eb16.22"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 00 00 08 FF FF FF FF 0F 3F 00 FF 80 80 80 80
+            80 00 01 02 00 00 02 01 05 00 00 00 00 00 0A 09
+            0D 00 00 00 00 00 00 00 12 11 13 14 00 00 00 00
+            16 15 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 08 08 00 08 02 0A 01 0B 08
+        </part>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            00 EB 20 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 80 1F 00 06 00 00
+            00 00 C4 6D 00 06 63 63
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="12"></nvram>
+
+    <remark>Time Tunnel (Taito)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

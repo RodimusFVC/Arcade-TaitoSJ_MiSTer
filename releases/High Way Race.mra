@@ -1,0 +1,94 @@
+<misterromdescription>
+    <name>High Way Race</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>High Way Race</series>
+    <year>1983</year>
+    <manufacturer>Taito</manufacturer>
+    <category>Maze</category>
+
+    <setname>hwrace</setname>
+    <parent>hwrace</parent>
+    <mameversion>0289</mameversion>
+    <rbf>TaitoSJ</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (ccw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="7F,00,FF">
+        <dip name="Free Play" bits="2" ids="Off,On" values="1,0"/>
+        <dip name="Service Mode" bits="5" ids="Off,On" values="1,0"/>
+        <dip name="Flip Screen" bits="6" ids="Off,On" values="1,0"/>
+        <dip name="Cabinet" bits="7" ids="Upright,Cocktail"/>
+        <dip name="Coin A" bits="8,11" ids="9C/1C,8C/1C,7C/1C,6C/1C,5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,1C/7C,1C/8C" values="15,14,13,12,11,10,9,8,0,1,2,3,4,5,6,7"/>
+        <dip name="Coin B" bits="12,15" ids="9C/1C,8C/1C,7C/1C,6C/1C,5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,1C/7C,1C/8C" values="15,14,13,12,11,10,9,8,0,1,2,3,4,5,6,7"/>
+        <dip name="Unknown" bits="16,17" ids="0,1,2,3"/>
+        <dip name="Coinage Display" bits="20" ids="Off,On"/>
+        <dip name="Year Display" bits="21" ids="No,Yes"/>
+        <dip name="Hit Detection" bits="22" ids="Normal Game,No Hit" values="1,0"/>
+        <dip name="Coin Slots" bits="23" ids="A and B,A only" values="1,0"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="hwrace.zip">
+        <part crc="8beec11f" name="hw_race.01"/>
+        <part crc="72ad099d" name="hw_race.02"/>
+        <part crc="d0c221d7" name="hw_race.03"/>
+        <part crc="eb97015b" name="hw_race.04"/>
+        <part crc="777c8007" name="hw_race.05"/>
+        <part crc="165f46a3" name="hw_race.06"/>
+        <part crc="53d7e323" name="hw_race.07"/>
+        <part crc="bdbc1208" name="hw_race.08"/>
+        <part crc="afe24f3e" name="hw_race.17"/>
+        <part crc="dbec897d" name="hw_race.18"/>
+        <part crc="345b9b88" name="hw_race.09"/>
+        <part crc="598a3c3e" name="hw_race.10"/>
+        <part crc="3f436a7d" name="hw_race.11"/>
+        <part crc="8694b2c6" name="hw_race.12"/>
+        <part crc="a0af7711" name="hw_race.13"/>
+        <part crc="9be0f556" name="hw_race.14"/>
+        <part crc="e1057eb7" name="hw_race.15"/>
+        <part crc="f7104668" name="hw_race.16"/>
+        <part repeat="0x4000">00</part>
+        <part crc="b833b5ea" name="eb16.22"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 10 00 08 FF FF FF EF 0F 7F 00 FF 80 80 80 80
+            80 00 01 02 03 04 02 01 05 06 00 00 0B 0C 0A 09
+            0D 0E 00 00 00 00 00 00 12 11 13 14 00 00 00 00
+            16 15 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 08 08 00 08 00 08 02 0A 08
+        </part>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            00 63 00 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 80 C0 00 03 00 00
+            00 00 80 C1 00 01 50 50
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="4"></nvram>
+
+    <remark>High Way Race (Taito)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

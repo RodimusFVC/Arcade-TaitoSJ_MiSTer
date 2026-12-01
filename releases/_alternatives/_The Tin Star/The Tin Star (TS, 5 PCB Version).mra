@@ -1,0 +1,100 @@
+<misterromdescription>
+    <name>The Tin Star (TS, 5 PCB Version)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>The Tin Star</series>
+    <year>1983</year>
+    <manufacturer>Taito</manufacturer>
+    <category>Maze</category>
+
+    <setname>tinstara</setname>
+    <parent>tinstar</parent>
+    <mameversion>0289</mameversion>
+    <rbf>TaitoSJ</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls>twin stick</special_controls>
+    <num_buttons>6</num_buttons>
+    <buttons names="Fire,Button 2,R Right,R Left,Coin,Start 1P,Start 2P,Pause,R Down,R Up,-" default="R,,A,Y,Select,Start,,L,B,X"/>
+
+    <switches default="37,00,FD">
+        <dip name="Bonus Life Range?" bits="0,1" ids="10000-30000,50000-100000,30000-60000,70000-140000" values="3,2,1,0"/>
+        <dip name="Free Play" bits="2" ids="Off,On" values="1,0"/>
+        <dip name="Lives" bits="3,4" ids="2,3,4,5" values="3,2,1,0"/>
+        <dip name="Flip Screen" bits="6" ids="Off,On"/>
+        <dip name="Cabinet" bits="7" ids="Upright,Cocktail"/>
+        <dip name="Coin A" bits="8,11" ids="9C/1C,8C/1C,7C/1C,6C/1C,5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,1C/7C,1C/8C" values="15,14,13,12,11,10,9,8,0,1,2,3,4,5,6,7"/>
+        <dip name="Coin B" bits="12,15" ids="9C/1C,8C/1C,7C/1C,6C/1C,5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,1C/7C,1C/8C" values="15,14,13,12,11,10,9,8,0,1,2,3,4,5,6,7"/>
+        <dip name="Star Sound" bits="17" ids="Off,On" values="1,0"/>
+        <dip name="Start Round Difficulty" bits="18,19" ids="Round 1,Round 2,Round 3,Round 4" values="3,1,2,0"/>
+        <dip name="Coinage Display" bits="20" ids="Coins/Credits,Insert Coin" values="1,0"/>
+        <dip name="Year Display" bits="21" ids="No,Yes"/>
+        <dip name="Hit Detection" bits="22" ids="Normal Game,No Hit" values="1,0"/>
+        <dip name="Coin Slots" bits="23" ids="A and B,A only" values="1,0"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="tinstara.zip|tinstar.zip">
+        <part crc="a930af60" name="ts.69"/>
+        <part crc="7f2714ca" name="ts.68"/>
+        <part crc="49170786" name="ts.67"/>
+        <part crc="3766f130" name="ts.66"/>
+        <part crc="41251246" name="ts.65"/>
+        <part crc="812285d5" name="ts.64"/>
+        <part crc="6b80ac51" name="ts.55"/>
+        <part crc="b352360f" name="ts.54"/>
+        <part crc="4771838d" name="ts.70"/>
+        <part crc="03c91332" name="ts.71"/>
+        <part crc="beeed8f3" name="ts.72"/>
+        <part crc="f1160718" name="ts.1"/>
+        <part crc="39dc6dbb" name="ts.2"/>
+        <part crc="079df429" name="ts.3"/>
+        <part crc="e61105d4" name="ts.4"/>
+        <part crc="ffab5d15" name="ts.5"/>
+        <part crc="f1d8ca36" name="ts.6"/>
+        <part crc="894f6332" name="ts.7"/>
+        <part crc="519aed19" name="ts.8"/>
+        <part repeat="0x2000">00</part>
+        <part crc="889eefc9" name="a10-12"/>
+        <part repeat="0x800">00</part>
+        <part crc="b833b5ea" name="eb16.22"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 00 00 09 FF FF FD FF 0F 37 00 FD 80 80 80 80
+            80 00 01 02 27 26 28 29 05 06 00 00 2B 2A 2C 2D
+            0D 0E 00 00 00 00 00 00 12 11 13 14 03 04 02 01
+            17 15 00 00 0B 0C 0A 09 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 08 08 00 08 00 08 03 0B 08
+        </part>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            0A 64 A0 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 83 5C 00 01 00 00
+            00 00 83 5D 00 01 00 00
+            00 00 83 5E 00 01 01 01
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="3"></nvram>
+
+    <remark>The Tin Star (TS, 5 PCB Version) (Taito)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

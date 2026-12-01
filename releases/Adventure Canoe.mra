@@ -1,0 +1,77 @@
+<misterromdescription>
+    <name>Adventure Canoe</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Adventure Canoe</series>
+    <year>1982</year>
+    <manufacturer>Taito</manufacturer>
+    <category>Maze</category>
+
+    <setname>adcanoe</setname>
+    <parent>adcanoe</parent>
+    <mameversion>0289</mameversion>
+    <rbf>TaitoSJ</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (cw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>2-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="E7,00,FF">
+        <dip name="Extend" bits="0" ids="5000,10000"/>
+        <dip name="Lives" bits="3,4" ids="3,4,5,6"/>
+        <dip name="Service Mode" bits="5" ids="Off,On" values="1,0"/>
+        <dip name="Flip Screen" bits="6" ids="Off,On" values="1,0"/>
+        <dip name="Cabinet" bits="7" ids="Upright,Cocktail" values="1,0"/>
+        <dip name="Coin A" bits="8,11" ids="9C/1C,8C/1C,7C/1C,6C/1C,5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,1C/7C,1C/8C" values="15,14,13,12,11,10,9,8,0,1,2,3,4,5,6,7"/>
+        <dip name="Coin B" bits="12,15" ids="9C/1C,8C/1C,7C/1C,6C/1C,5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,1C/7C,1C/8C" values="15,14,13,12,11,10,9,8,0,1,2,3,4,5,6,7"/>
+        <dip name="Year Display" bits="21" ids="Off,On"/>
+        <dip name="No Hit (Debug)" bits="22" ids="Off,On" values="1,0"/>
+        <dip name="Coin Slots" bits="23" ids="A and B,A only" values="1,0"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="adcanoe.zip">
+        <part crc="4179cdc7" name="ac_12.ic69"/>
+        <part crc="17d97740" name="ac_13.ic68"/>
+        <part crc="4b0c895e" name="ac_14.ic67"/>
+        <part crc="262f4ce2" name="ac_15.ic66"/>
+        <part crc="e68c7053" name="ac_16.ic65"/>
+        <part crc="0bdd9efe" name="ac_17.ic64"/>
+        <part crc="959a143b" name="ac_18.ic55"/>
+        <part crc="9e7693f6" name="ac_19.ic54"/>
+        <part crc="bed871c5" name="ac_09.ic70"/>
+        <part crc="21b49aae" name="ac_20.ic1"/>
+        <part crc="d7efd8f7" name="ac_21.ic2"/>
+        <part crc="44290adf" name="ac_22.ic3"/>
+        <part crc="011daec9" name="ac_23.ic4"/>
+        <part crc="42943c3d" name="ac_24.ic5"/>
+        <part repeat="0x8000">00</part>
+        <part crc="b833b5ea" name="eb16.22"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 90 00 08 FF FF CF EF 0F E7 00 FF 80 80 80 80
+            80 00 01 02 03 04 00 00 05 06 00 00 0B 0C 00 00
+            0D 0E 00 00 00 00 00 00 12 11 13 14 00 00 00 00
+            16 15 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 08 08 00 08 00 08 01 09 05
+        </part>
+    </rom>
+
+    <remark>Adventure Canoe (Taito)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

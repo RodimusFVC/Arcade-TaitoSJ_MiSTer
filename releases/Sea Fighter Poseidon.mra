@@ -1,0 +1,89 @@
+<misterromdescription>
+    <name>Sea Fighter Poseidon</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Sea Fighter Poseidon</series>
+    <year>1984</year>
+    <manufacturer>Taito</manufacturer>
+    <category>Maze</category>
+
+    <setname>sfposeid</setname>
+    <parent>sfposeid</parent>
+    <mameversion>0289</mameversion>
+    <rbf>TaitoSJ</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="6E,00,FC">
+        <dip name="Bonus Life" bits="0,1" ids="5000,10000,15000,20000"/>
+        <dip name="Lives" bits="3,4" ids="2,3,4,5"/>
+        <dip name="Flip Screen" bits="6" ids="Off,On" values="1,0"/>
+        <dip name="Cabinet" bits="7" ids="Upright,Cocktail"/>
+        <dip name="Coin A" bits="8,11" ids="9C/1C,8C/1C,7C/1C,6C/1C,5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,1C/7C,1C/8C" values="15,14,13,12,11,10,9,8,0,1,2,3,4,5,6,7"/>
+        <dip name="Coin B" bits="12,15" ids="9C/1C,8C/1C,7C/1C,6C/1C,5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,1C/7C,1C/8C" values="15,14,13,12,11,10,9,8,0,1,2,3,4,5,6,7"/>
+        <dip name="Weapons Range" bits="16,17" ids="Short,Medium,Long,Longest" values="3,2,1,0"/>
+        <dip name="Coinage Display" bits="20" ids="Coins/Credits,Insert Coin" values="1,0"/>
+        <dip name="Year Display" bits="21" ids="No,Yes"/>
+        <dip name="Hit Detection" bits="22" ids="Normal Game,No Hit" values="1,0"/>
+        <dip name="Coin Slots" bits="23" ids="A and B,A only" values="1,0"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="sfposeid.zip">
+        <part crc="aa779fbb" name="a14-01.1"/>
+        <part crc="ecec9dc3" name="a14-02.2"/>
+        <part crc="469498c1" name="a14-03.3"/>
+        <part crc="1db4bc02" name="a14-04.6"/>
+        <part crc="95e2f903" name="a14-05.7"/>
+        <part crc="f1365f35" name="a14-10.70"/>
+        <part crc="74a12fe2" name="a14-11.71"/>
+        <part crc="9740493b" name="a14-06.4"/>
+        <part crc="1c93de97" name="a14-07.5"/>
+        <part crc="4367e65a" name="a14-08.9"/>
+        <part crc="677cffd5" name="a14-09.10"/>
+        <part repeat="0x1000">00</part>
+        <part crc="091beed8" name="a14-12"/>
+        <part repeat="0x800">00</part>
+        <part crc="b833b5ea" name="eb16.22"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 00 00 09 FF FF FF EF 0F 6E 00 FC 80 80 80 80
+            80 00 01 02 03 04 02 01 05 06 00 00 0B 0C 0A 09
+            0D 0E 00 00 00 00 00 00 12 11 13 14 00 00 00 00
+            16 15 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 08 08 00 08 02 0A 02 0C 08
+        </part>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            09 6D 20 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 81 88 00 02 00 50
+            00 00 81 8A 00 01 00 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="3"></nvram>
+
+    <remark>Sea Fighter Poseidon (Taito)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

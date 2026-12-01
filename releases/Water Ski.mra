@@ -1,0 +1,88 @@
+<misterromdescription>
+    <name>Water Ski</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Water Ski</series>
+    <year>1983</year>
+    <manufacturer>Taito</manufacturer>
+    <category>Maze</category>
+
+    <setname>waterski</setname>
+    <parent>waterski</parent>
+    <mameversion>0289</mameversion>
+    <rbf>TaitoSJ</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (ccw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>2-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="P1 Slow,P1 Jump,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="3F,00,FF">
+        <dip name="Free Play" bits="2" ids="Off,On" values="1,0"/>
+        <dip name="Game Time" bits="3,4" ids="2:00,2:10,2:20,2:30"/>
+        <dip name="Flip Screen" bits="6" ids="Off,On"/>
+        <dip name="Cabinet" bits="7" ids="Upright,Cocktail"/>
+        <dip name="Coin A" bits="8,11" ids="9C/1C,8C/1C,7C/1C,6C/1C,5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,1C/7C,1C/8C" values="15,14,13,12,11,10,9,8,0,1,2,3,4,5,6,7"/>
+        <dip name="Coin B" bits="12,15" ids="9C/1C,8C/1C,7C/1C,6C/1C,5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,1C/7C,1C/8C" values="15,14,13,12,11,10,9,8,0,1,2,3,4,5,6,7"/>
+        <dip name="Coinage Display" bits="20" ids="Coins/Credits,Insert Coin" values="1,0"/>
+        <dip name="Year Display" bits="21" ids="No,Yes"/>
+        <dip name="Hit Detection" bits="22" ids="Normal Game,No Hit" values="1,0"/>
+        <dip name="Coin Slots" bits="23" ids="A and B,A only" values="1,0"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="waterski.zip">
+        <part crc="322c4c2c" name="a03-01"/>
+        <part crc="8df176d1" name="a03-02"/>
+        <part crc="420bd04f" name="a03-03"/>
+        <part crc="5c081a94" name="a03-04"/>
+        <part crc="1fae90d2" name="a03-05"/>
+        <part crc="55b7c151" name="a03-06"/>
+        <part crc="8abc7522" name="a03-07"/>
+        <part crc="78c7d37f" name="a03-13"/>
+        <part crc="31f991ca" name="a03-14"/>
+        <part crc="c206d870" name="a03-08"/>
+        <part crc="48ac912a" name="a03-09"/>
+        <part crc="a056defb" name="a03-10"/>
+        <part crc="f06cddd6" name="a03-11"/>
+        <part crc="27dfd8c2" name="a03-12"/>
+        <part repeat="0x8000">00</part>
+        <part crc="b833b5ea" name="eb16.22"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 10 00 08 FF FF FF EF 0F 3F 00 FF 80 80 80 80
+            80 00 01 02 03 04 00 00 05 06 00 00 0B 0C 00 00
+            0D 0E 00 00 00 00 00 00 12 11 13 14 00 00 00 00
+            16 15 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 07 07 00 07 00 07 02 09 05
+        </part>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            00 18 C0 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 83 5B 00 03 00 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="3"></nvram>
+
+    <remark>Water Ski (Taito)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

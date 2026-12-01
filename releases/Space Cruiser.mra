@@ -1,0 +1,92 @@
+<misterromdescription>
+    <name>Space Cruiser</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Space Cruiser</series>
+    <year>1981</year>
+    <manufacturer>Taito</manufacturer>
+    <category>Maze</category>
+
+    <setname>spacecr</setname>
+    <parent>spacecr</parent>
+    <mameversion>0289</mameversion>
+    <rbf>TaitoSJ</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (cw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>2-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,P1 Continue,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="FF,00,FF">
+        <dip name="Lives" bits="3,4" ids="6,5,4,3"/>
+        <dip name="Flip Screen" bits="6" ids="Off,On" values="1,0"/>
+        <dip name="Cabinet" bits="7" ids="Upright,Cocktail" values="1,0"/>
+        <dip name="Coin A" bits="8,11" ids="9C/1C,8C/1C,7C/1C,6C/1C,5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,1C/7C,1C/8C" values="15,14,13,12,11,10,9,8,0,1,2,3,4,5,6,7"/>
+        <dip name="Coin B" bits="12,15" ids="9C/1C,8C/1C,7C/1C,6C/1C,5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,1C/7C,1C/8C" values="15,14,13,12,11,10,9,8,0,1,2,3,4,5,6,7"/>
+        <dip name="Year Display" bits="21" ids="No,Yes"/>
+        <dip name="Hit Detection" bits="22" ids="Normal Game,No Hit" values="1,0"/>
+        <dip name="Coin Slots" bits="23" ids="A and B,A only" values="1,0"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="spacecr.zip">
+        <part crc="2fe28b71" name="cg01.69"/>
+        <part crc="88f4f856" name="cg02.68"/>
+        <part crc="2223319c" name="cg03.67"/>
+        <part crc="4daeb8b5" name="cg04.66"/>
+        <part crc="cdc40ca0" name="cg05.65"/>
+        <part crc="2cc6b4c0" name="cg06.64"/>
+        <part crc="e4c8780a" name="cg07.55"/>
+        <part crc="2c23ff4d" name="cg08.54"/>
+        <part crc="3c8bb95e" name="cg09.53"/>
+        <part crc="0ff17fce" name="cg10.52"/>
+        <part crc="53486204" name="cg17.70"/>
+        <part crc="d1acf96c" name="cg18.71"/>
+        <part crc="ffd27215" name="cg19.72"/>
+        <part crc="1e4ae527" name="cg11.1"/>
+        <part crc="aa57b616" name="cg12.2"/>
+        <part crc="945a1b69" name="cg13.3"/>
+        <part crc="1a29d06b" name="cg14.4"/>
+        <part crc="656f9713" name="cg15.5"/>
+        <part crc="e2c0d585" name="cg16.6"/>
+        <part repeat="0x3000">00</part>
+        <part crc="b833b5ea" name="eb16.22"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            01 90 01 08 FF FF FF FF 0F FF 00 FF 80 80 80 80
+            80 00 01 02 03 04 00 00 05 06 00 00 0B 0C 00 00
+            0D 0E 00 00 00 00 00 00 12 11 13 14 00 00 00 00
+            16 15 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 08 08 00 08 02 0A 03 0D 06
+        </part>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            00 18 C0 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 81 8A 00 03 00 00
+            00 00 82 00 00 7E 00 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="129"></nvram>
+
+    <remark>Space Cruiser (Taito)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>
