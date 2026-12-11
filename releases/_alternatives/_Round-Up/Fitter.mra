@@ -1,0 +1,87 @@
+<misterromdescription>
+    <name>Fitter</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Round-Up</series>
+    <year>1981</year>
+    <manufacturer>Taito</manufacturer>
+    <category>Maze</category>
+
+    <setname>fitter</setname>
+    <parent>roundup</parent>
+    <mameversion>0289</mameversion>
+    <rbf>TaitoSJ</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (cw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>1</num_buttons>
+    <buttons names="Fire,-,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,Select,Start,R,L"/>
+
+    <switches default="55">
+        <dip name="Coinage" bits="0,1" ids="2C/1C,1C/1C,1C/2C,1C/3C"/>
+        <dip name="Lives" bits="2,3" ids="2,3,4,5"/>
+        <dip name="Cabinet" bits="4" ids="Upright,Cocktail" values="1,0"/>
+        <dip name="Bonus Life" bits="5" ids="10000,30000"/>
+        <dip name="Gly Boys Wake Up" bits="6" ids="Slow,Fast" values="1,0"/>
+        <dip name="Invulnerability (Cheat)" bits="7" ids="Off,On"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="fitter.zip|roundup.zip">
+        <part crc="6bf6cca4" name="ic38.bin"/>
+        <part crc="37bf554b" name="roundup.u39"/>
+        <part crc="572e2157" name="ic40.bin"/>
+        <part crc="1c5ed660" name="roundup.u41"/>
+        <part crc="ab47c6c2" name="ic33.bin"/>
+        <part crc="4055b5ca" name="ic30.bin"/>
+        <part crc="c9d8c1cc" name="ic31.bin"/>
+        <part repeat="0x10000">00</part>
+        <part crc="a758b567" name="roundup.clr"/>
+        <part repeat="0x1FE0">00</part>
+        <part crc="a6799a37" name="ic9.bin"/>
+        <part repeat="0x800">00</part>
+        <part crc="a8256dfe" name="ic8.bin"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            02 90 00 00 FF 00 55 FF FF FF FF FF 80 80 00 80
+            80 80 80 80 03 04 02 01 05 00 00 00 11 14 13 00
+            00 00 00 00 00 00 00 00 00 00 00 00 0B 0C 0A 09
+            0D 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 05 05 01
+        </part>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            00 31 80 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 80 50 00 03 00 00
+            00 00 96 21 00 01 24 24
+            00 00 96 01 00 01 24 24
+            00 00 95 E1 00 01 24 24
+            00 00 95 C1 00 01 24 24
+            00 00 95 A1 00 01 24 24
+            00 00 95 81 00 01 00 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="9"></nvram>
+
+    <remark>Fitter (Taito)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

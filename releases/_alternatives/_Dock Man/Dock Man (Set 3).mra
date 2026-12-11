@@ -1,0 +1,90 @@
+<misterromdescription>
+    <name>Dock Man (Set 3)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Dock Man</series>
+    <year>1982</year>
+    <manufacturer>Taito</manufacturer>
+    <category>Maze</category>
+
+    <setname>dockmanc</setname>
+    <parent>dockman</parent>
+    <mameversion>0289</mameversion>
+    <rbf>TaitoSJ</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (cw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>1</num_buttons>
+    <buttons names="Fire,-,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,Select,Start,R,L"/>
+
+    <switches default="05">
+        <dip name="Coinage" bits="0,1" ids="2C/1C,1C/1C,1C/2C,1C/3C"/>
+        <dip name="Lives" bits="2,3" ids="2,3,4,5"/>
+        <dip name="Bonus Life" bits="4" ids="10000,30000"/>
+        <dip name="Cabinet" bits="5" ids="Upright,Cocktail"/>
+        <dip name="Unknown" bits="6" ids="Off,On"/>
+        <dip name="Unknown" bits="7" ids="Off,On"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="dockmanc.zip|dockman.zip">
+        <part crc="e8078549" name="dm1.38"/>
+        <part crc="3e3ecb55" name="dockman-ii-2.39"/>
+        <part crc="5f84a2c0" name="dockman-ii-3.39"/>
+        <part crc="5bcec819" name="dockman-ii-4.41"/>
+        <part crc="ae03f9ae" name="dockman-ii-5.33"/>
+        <part crc="d2094e4a" name="dm7.30"/>
+        <part crc="1cf447f4" name="dm6.31"/>
+        <part repeat="0x10000">00</part>
+        <part crc="6440dc61" name="colprom.ic4"/>
+        <part repeat="0x1FE0">00</part>
+        <part crc="4d8c2974" name="dm8.ic9"/>
+        <part crc="e8572572" name="dm9.ic8"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            02 90 00 04 FF 00 05 FF FF FF FF FF 80 80 00 80
+            80 80 80 80 03 04 02 01 05 00 00 00 11 12 13 14
+            00 00 00 00 00 00 00 00 00 00 00 00 0B 0C 0A 09
+            0D 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 05 05 01
+        </part>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            07 BC 00 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 80 FD 00 03 00 00
+            00 00 92 C1 00 01 00 00
+            00 00 92 E1 00 01 24 24
+            00 00 93 01 00 01 24 24
+            00 00 93 21 00 01 24 24
+            00 00 93 41 00 01 24 24
+            00 00 91 81 00 01 00 00
+            00 00 91 A1 00 01 24 24
+            00 00 91 C1 00 01 24 24
+            00 00 91 E1 00 01 24 24
+            00 00 92 01 00 01 24 24
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="13"></nvram>
+
+    <remark>Dock Man (Set 3) (Taito)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

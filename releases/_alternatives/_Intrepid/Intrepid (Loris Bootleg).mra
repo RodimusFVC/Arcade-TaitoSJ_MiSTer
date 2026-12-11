@@ -1,0 +1,82 @@
+<misterromdescription>
+    <name>Intrepid (Loris Bootleg)</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>yes</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Intrepid</series>
+    <year>1984</year>
+    <manufacturer>bootleg (Loris)</manufacturer>
+    <category>Maze</category>
+
+    <setname>intrepidb2</setname>
+    <parent>intrepid</parent>
+    <mameversion>0289</mameversion>
+    <rbf>TaitoSJ</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (cw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>1</num_buttons>
+    <buttons names="Fire,-,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,Select,Start,R,L"/>
+
+    <switches default="4F">
+        <dip name="Invulnerability (Cheat)" bits="0" ids="Off,On" values="1,0"/>
+        <dip name="Demo Sounds" bits="1" ids="Off,On"/>
+        <dip name="Cabinet" bits="2" ids="Upright,Cocktail" values="1,0"/>
+        <dip name="Difficulty" bits="3" ids="Easy,Hard" values="1,0"/>
+        <dip name="Bonus Life" bits="4" ids="10000,30000"/>
+        <dip name="Coinage" bits="6,7" ids="2C/1C,1C/1C,1C/2C,Free Play" values="2,1,3,0"/>
+        <dip name="Lives" bits="5" ids="2,3" values="1,0"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="intrepidb2.zip|intrepid.zip">
+        <part crc="b23e632a" name="1intrepid.prg"/>
+        <part crc="fd75b90e" name="2intrepid.prg"/>
+        <part crc="86a9b6de" name="3intrepid.prg"/>
+        <part crc="28abf634" name="4intrepid.prg"/>
+        <part crc="7c868725" name="5intrepid.prg"/>
+        <part crc="f85ead07" name="7intrepid.prg"/>
+        <part crc="9eb6c61b" name="6intrepid.prg"/>
+        <part repeat="0x10000">00</part>
+        <part crc="aa1f7f5e" name="82s123.ic4"/>
+        <part repeat="0x1FE0">00</part>
+        <part crc="8c70d18d" name="9intrepid.prg"/>
+        <part crc="04d067d3" name="8intrepid.prg"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            02 90 00 03 FF 00 4F FF FF FF FF FF 80 80 00 80
+            80 80 80 80 03 04 02 01 05 00 00 00 11 00 13 14
+            00 00 00 00 00 00 00 00 00 00 00 00 0B 0C 0A 09
+            0D 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 05 05 01
+        </part>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            0F 84 60 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 80 3C 00 3D 02 FD
+            00 00 80 35 00 02 00 00
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="63"></nvram>
+
+    <remark>Intrepid (Loris Bootleg)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

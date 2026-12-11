@@ -1,0 +1,77 @@
+<misterromdescription>
+    <name>Romar Triv</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Romar Triv</series>
+    <year>198?</year>
+    <manufacturer>Romar</manufacturer>
+    <category>Maze</category>
+
+    <setname>rtriv</setname>
+    <parent>rtriv</parent>
+    <mameversion>0289</mameversion>
+    <rbf>TaitoSJ</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (cw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>4</num_buttons>
+    <buttons names="Fire,Button 2,Button 3,Button 4,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Y,Select,Start,R,L"/>
+
+    <switches default="7F">
+        <dip name="Unknown" bits="0" ids="Off,On" values="1,0"/>
+        <dip name="Coinage" bits="1" ids="2C/1C,1C/1C"/>
+        <dip name="Show Correct Answer" bits="2" ids="No,Yes"/>
+        <dip name="Cabinet" bits="3" ids="Upright,Cocktail" values="1,0"/>
+        <dip name="Monitor" bits="4" ids="Vertical,Horizontal" values="1,0"/>
+        <dip name="Gaming Option" bits="5" ids="Number of Wrong Answer,Number of Good Answer for Bonus Question" values="1,0"/>
+        <dip name="Gaming Option Number" bits="6,7" ids="2,3,4,5,4,5,6,7" values="0,1,2,3,0,1,2,3"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="rtriv.zip">
+        <part crc="f3c74f58" name="rtriv-e.p1"/>
+        <part crc="d6ba213f" name="rtriv-e.p2"/>
+        <part crc="b8cf20cd" name="rtriv-e.p3"/>
+        <part crc="be5dca69" name="rtriv-i.fc1"/>
+        <part crc="871e5a03" name="ngames7.22"/>
+        <part repeat="0x11800">00</part>
+        <part crc="927ff40a" name="rtriv.ic3"/>
+        <part repeat="0x1FE0">00</part>
+        <part crc="db553afc" name="ngames9.9" offset="0x0" length="0x1000"/>
+        <part crc="db553afc" name="ngames9.9" offset="0x0" length="0x1000"/>
+        <part repeat="0x26000">00</part>
+        <part crc="84787af0" name="rtriv-1f.d0"/>
+        <part crc="ff718059" name="rtriv-1f.d1"/>
+        <part crc="ea43fdea" name="rtriv-1f.l0"/>
+        <part crc="6e15f4e2" name="rtriv-1f.l1"/>
+        <part crc="ecb9fc3c" name="rtriv-1f.l2"/>
+        <part crc="ca82b8a6" name="rtriv-1f.t0"/>
+        <part crc="56c24a9c" name="rtriv-1f.t1"/>
+        <part crc="e62917cf" name="rtriv-1f.t2"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            02 90 00 07 FF 00 7F FF FF FF FF FF 80 80 00 80
+            80 80 80 80 05 06 07 08 00 00 00 00 11 00 13 14
+            00 00 00 00 00 00 00 00 00 00 00 00 0D 0E 0F 10
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 04 04 01
+        </part>
+    </rom>
+
+    <remark>Romar Triv</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

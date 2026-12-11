@@ -4,6 +4,7 @@ set_global_assignment -name SYSTEMVERILOG_FILE rtl/chip_pool_pkg.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/ram_pool_pkg.sv
 set_global_assignment -name SYSTEMVERILOG_FILE Arcade-TaitoSJ.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/taitosj_dispatcher.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/dispatcher/crt_flip_ddr.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/boards/taitosj/taitosj_board.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/boards/taitosj/taitosj_main.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/boards/taitosj/taitosj_sound.sv
@@ -11,12 +12,27 @@ set_global_assignment -name SYSTEMVERILOG_FILE rtl/boards/taitosj/taitosj_mix.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/boards/taitosj/video/taitosj_video_sscoll.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/boards/taitosj/video/taitosj_video_line.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/boards/taitosj/video/taitosj_video.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/boards/roundup/roundup_board.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/boards/roundup/roundup_main.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/boards/roundup/roundup_sound.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/boards/roundup/roundup_video.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/boards/roundup/pitnrun_video.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/boards/roundup/pitnrun_board.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/boards/chaknpop/chaknpop_video.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/boards/chaknpop/chaknpop_board.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/boards/changela/changela_video.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/boards/changela/changela_board.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/boards/retofinv/retofinv_video.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/boards/retofinv/retofinv_board.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/boards/ssrj/ssrj_video.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/boards/ssrj/ssrj_board.sv
 
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/rodimus/t80sv/t80sv_all.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/rodimus/t80sv/t80sv_fleet.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/rodimus/mc68705p3/mc68705p3.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/rodimus/ay8910sv/ay8910sv.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/rodimus/ay8910sv/ay8910sv_fleet.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/rodimus/sn76489sv/sn76489sv.sv
 
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/art/artwork.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/art/art_resample.sv
@@ -28,3 +44,5 @@ set_global_assignment -name VERILOG_FILE rtl/mister_custom/hiscore.v
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/mister_custom/controllers.sv
 
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/ram_rom/dpram_dc.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/ram_rom/ddr_rom.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/ram_rom/ddr_arb.sv

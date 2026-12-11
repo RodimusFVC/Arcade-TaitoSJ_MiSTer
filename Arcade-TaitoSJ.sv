@@ -47,6 +47,10 @@ wire [24:0] ioctl_addr = ioctl_addr27[24:0];
 wire  [7:0] ioctl_dout;
 wire [15:0] joystick_0, joystick_1, joystick_2, joystick_3;
 wire [15:0] joystick_r_analog_0, joystick_r_analog_1;
+wire [15:0] joystick_l_analog_0;
+wire  [7:0] paddle_0;
+wire  [8:0] spinner_0;
+wire [24:0] ps2_mouse;
 wire [21:0] gamma_bus;
 wire        direct_video;
 wire        video_rotated;
@@ -109,6 +113,8 @@ always @(posedge CLK_SYS) begin
 end
 
 wire game_vert = game_flags[4];
+wire steer_game = game_var == 8'd4 || game_var == 8'd6;    // Change Lanes, Super Speed Race Jr: wheel + pedal (Controls page)
+wire ssrj_game  = game_var == 8'd6;
 wire [127:0] game_cfg_flat;
 genvar ci;
 generate
@@ -130,6 +136,13 @@ wire [1:0] ar = status[9:8];
 
 wire        art_fb;
 wire        art_wait, art_avail;
+wire        ddr_wait, ddr_byte_en, ddr_byte_rdy;
+wire [24:0] ddr_byte_addr;
+wire  [7:0] ddr_byte_q;
+wire        ddr_ram_we, ddr_ram_wbusy, ddr_row_req, ddr_row_rdy;
+wire [24:0] ddr_ram_addr, ddr_row_addr;
+wire [63:0] ddr_ram_din, ddr_row_q;
+wire  [7:0] ddr_ram_be;
 wire [11:0] art_cw, art_ch;
 assign VIDEO_ARX = (!ar) ? (art_fb ? art_cw : turned ? 12'd3 : 12'd4) : (ar - 1'd1);
 assign VIDEO_ARY = (!ar) ? (art_fb ? art_ch : turned ? 12'd4 : 12'd3) : 12'd0;
@@ -156,6 +169,15 @@ localparam CONF_STR = {
 	"H3P2O[56],Side Art,On,Off;",
 	"H3P2O[57],Zoom to Screen,Off,On;",
 	"H1-;",
+	"H6P5,Controls;",
+	"H6P5O[24:23],Steering,D-pad,Analog stick/wheel,Paddle;",
+	"H6P5O[27:25],Steering Sensitivity,1.0x,0.75x,0.5x,0.25x,0.125x,1.25x,1.5x,2.0x;",
+	"H6P5O[28],Steering Direction,Normal,Reversed;",
+	"H6P5O[29],Pedals,Digital buttons,Analog;",
+	"H6P5O[30],Pedal axis,Left stick Y,Right stick Y;",
+	"H6P5-;",
+	"H6P5-,Spinner and mouse always steer;",
+	"H6-;",
 	"P3,Pause Options;",
 	"P3OJ,Pause when OSD is open,On,Off;",
 	"P3OK,Dim video after 10s,On,Off;",
@@ -184,7 +206,7 @@ hps_io #(.CONF_STR(CONF_STR)) hps_io
 
 	.buttons(buttons),
 	.status(status),
-	.status_menumask({game_vert, ~game_vert, ~art_avail, 1'b1, ~art_avail, direct_video}),
+	.status_menumask({~steer_game, game_vert, ~game_vert, ~art_avail, 1'b1, ~art_avail, direct_video}),
 
 	.ioctl_download(ioctl_download),
 	.ioctl_upload(ioctl_upload),
@@ -194,7 +216,7 @@ hps_io #(.CONF_STR(CONF_STR)) hps_io
 	.ioctl_dout(ioctl_dout),
 	.ioctl_din(ioctl_din),
 	.ioctl_index(ioctl_index),
-	.ioctl_wait(art_wait),
+	.ioctl_wait(art_wait | ddr_wait),
 
 	.joystick_0(joystick_0),
 	.joystick_1(joystick_1),
@@ -202,6 +224,10 @@ hps_io #(.CONF_STR(CONF_STR)) hps_io
 	.joystick_3(joystick_3),
 	.joystick_r_analog_0(joystick_r_analog_0),
 	.joystick_r_analog_1(joystick_r_analog_1),
+	.joystick_l_analog_0(joystick_l_analog_0),
+	.paddle_0(paddle_0),
+	.spinner_0(spinner_0),
+	.ps2_mouse(ps2_mouse),
 	.ps2_key(ps2_key)
 );
 
@@ -278,6 +304,46 @@ wire [127:0] ctl =
 	ctl36
 };
 
+// steering wheel and pedal: the wheel ports are relative wrapping dials, ctl_dial_mame. Change Lanes WHEEL:
+// PORT_SENSITIVITY 50 -> sens 50 * 128 / 100 = 64, PORT_KEYDELTA 8 (a held D-pad turns it 4 counts per frame); GAS pedal
+// 0-2. Super Speed Race Jr IN1: sensitivity 50 (64), key delta 4, PORT_REVERSE applied by the board (with the OSD
+// direction, steer_rev); IN0 pedal 0-7, key delta 0x20 at 50 % = full in one frame. Accelerator = P1 Button 1 (id 5).
+wire       steer_mouse_ev;
+wire [9:0] steer_mouse_dx;
+/* verilator lint_off UNUSED */
+wire [9:0] steer_mouse_dy;
+wire [2:0] steer_mouse_btn;
+/* verilator lint_on UNUSED */
+ctl_mouse u_mouse(.clk(CLK_SYS), .ps2_mouse(ps2_mouse), .ev(steer_mouse_ev), .dx(steer_mouse_dx), .dy(steer_mouse_dy),
+                  .btn(steer_mouse_btn));
+wire       pedal_tick;
+ctl_tick #(.MODE(0)) u_pedal_tick(.clk(CLK_SYS), .pause(pause_cpu), .vblank(vblank), .period(18'd0), .tick(pedal_tick));
+wire [7:0] steer_pos;
+ctl_dial_mame u_dial
+(
+	.clk(CLK_SYS), .reset(reset), .pause(pause_cpu), .frame(pedal_tick), .sens(8'd64), .keyd(ssrj_game ? 8'd4 : 8'd8),
+	.reverse(status[28] & ~ssrj_game), .osd_sens(status[27:25]), .wheel(status[24:23] == 2'd1),
+	.spinner(spinner_0), .mouse_ev(steer_mouse_ev), .mouse_d(steer_mouse_dx[8:0]), .stick(joystick_l_analog_0[7:0]),
+	.paddle(paddle_0), .use_paddle(status[24:23] == 2'd2), .dec(dir1[1]), .inc(dir1[0]), .pos(steer_pos)
+);
+
+wire       pedal_analog = status[29];
+wire [7:0] pedal_y_raw  = status[30] ? joystick_r_analog_0[15:8] : joystick_l_analog_0[15:8];
+wire [7:0] gas_cl, gas_ss;
+/* verilator lint_off PINCONNECTEMPTY */
+ctl_pedal #(.FULL(8'd2), .RAMP(8'd1), .DZ(8'd8), .PAUSE_MODE(1)) u_pedal
+(
+	.clk(CLK_SYS), .pause(pause_cpu), .tick(pedal_tick), .accel_btn(ctl[5]), .brake_btn(1'b0),
+	.analog_en(pedal_analog), .axis(pedal_y_raw), .accel(gas_cl), .brake()
+);
+ctl_pedal #(.FULL(8'd7), .RAMP(8'd7), .DZ(8'd8), .PAUSE_MODE(1)) u_pedal_ss
+(
+	.clk(CLK_SYS), .pause(pause_cpu), .tick(pedal_tick), .accel_btn(ctl[5]), .brake_btn(1'b0),
+	.analog_en(pedal_analog), .axis(pedal_y_raw), .accel(gas_ss), .brake()
+);
+/* verilator lint_on PINCONNECTEMPTY */
+wire [7:0] gas_lvl = ssrj_game ? gas_ss : gas_cl;
+
 reg [7:0] dip_sw[8] = '{8'hFF,8'hFF,8'hFF,8'hFF,8'h00,8'h00,8'h00,8'h00};
 always @(posedge CLK_SYS) begin
 	if (ioctl_wr && (ioctl_index == 8'd254) && !ioctl_addr[24:3])
@@ -329,6 +395,8 @@ wire  [7:0] art_burstcnt, art_be;
 wire [28:0] art_addr;
 wire [63:0] art_din;
 wire        art_rd, art_we, art_clk;
+wire        art_busy, art_dout_ready;
+wire [63:0] art_dout;
 artwork #(.IDX(8'd5)) artwork
 (
 	.clk(CLK_SYS),
@@ -342,8 +410,8 @@ artwork #(.IDX(8'd5)) artwork
 	.hs_out(hs), .vs_out(vs), .hblank_out(hblank), .vblank_out(vblank), .rgb_out({r, g, b}),
 	.running(art_run), .ddr_owner(art_ddr), .canvas_w(art_cw), .canvas_h(art_ch),
 	.fb_base(art_fb_base), .fb_vbl(FB_VBL),
-	.DDRAM_CLK(art_clk), .DDRAM_BUSY(DDRAM_BUSY), .DDRAM_BURSTCNT(art_burstcnt), .DDRAM_ADDR(art_addr),
-	.DDRAM_DOUT(DDRAM_DOUT), .DDRAM_DOUT_READY(DDRAM_DOUT_READY), .DDRAM_RD(art_rd),
+	.DDRAM_CLK(art_clk), .DDRAM_BUSY(art_busy), .DDRAM_BURSTCNT(art_burstcnt), .DDRAM_ADDR(art_addr),
+	.DDRAM_DOUT(art_dout), .DDRAM_DOUT_READY(art_dout_ready), .DDRAM_RD(art_rd),
 	.DDRAM_DIN(art_din), .DDRAM_BE(art_be), .DDRAM_WE(art_we)
 );
 assign art_fb = art_run & ~direct_video;
@@ -374,13 +442,40 @@ assign FB_WIDTH  = art_fb ? art_cw    : sr_fb_w;
 assign FB_HEIGHT = art_fb ? art_ch    : sr_fb_h;
 assign FB_BASE   = art_fb ? art_fb_base : sr_fb_base;
 assign FB_STRIDE = art_fb ? 14'd8192  : sr_fb_stride;
-assign DDRAM_CLK      = CLK_SYS;
-assign DDRAM_BURSTCNT = art_ddr ? art_burstcnt : sr_burstcnt;
-assign DDRAM_ADDR     = art_ddr ? art_addr : sr_addr;
-assign DDRAM_DIN      = art_ddr ? art_din : sr_din;
-assign DDRAM_BE       = art_ddr ? art_be : sr_be;
-assign DDRAM_WE       = art_ddr ? art_we : sr_we;
-assign DDRAM_RD       = art_ddr ? art_rd : sr_rd;
+// DDRAM: screen_rotate (S), game ROM in DDR3 (G: ddr_rom, the index-0 mirror + the board's byte port) and artwork (A)
+// share the port through ddr_arb; everything on CLK_SYS (SAME_CLK)
+wire        g_rd, g_we, g_busy, g_dout_ready;
+wire [28:0] g_addr;
+wire [63:0] g_din, g_dout;
+wire  [7:0] g_be;
+
+/* verilator lint_off PINCONNECTEMPTY */
+ddr_rom #(.RAM_WR(1'b1), .ROW_INFL(4)) ddr_rom
+(
+	.clk(CLK_SYS),
+	.ioctl_download(ioctl_download), .ioctl_wr0(ioctl_wr & (ioctl_index == 8'd0)), .ioctl_addr(ioctl_addr),
+	.ioctl_dout(ioctl_dout), .ioctl_wait(ddr_wait),
+	.row_req(ddr_row_req), .row_addr(ddr_row_addr), .row_q(ddr_row_q), .row_rdy(ddr_row_rdy),
+	.byte_en(ddr_byte_en), .byte_addr(ddr_byte_addr), .byte_q(ddr_byte_q), .byte_rdy(ddr_byte_rdy),
+	.ram_we(ddr_ram_we), .ram_addr(ddr_ram_addr), .ram_din(ddr_ram_din), .ram_be(ddr_ram_be), .ram_wbusy(ddr_ram_wbusy),
+	.sr_we(1'b0), .sr_addr(29'd0), .sr_din(64'd0), .sr_be(8'd0),
+	.DDRAM_CLK(), .DDRAM_BUSY(g_busy), .DDRAM_BURSTCNT(), .DDRAM_ADDR(g_addr), .DDRAM_DOUT(g_dout),
+	.DDRAM_DOUT_READY(g_dout_ready), .DDRAM_RD(g_rd), .DDRAM_DIN(g_din), .DDRAM_BE(g_be), .DDRAM_WE(g_we)
+);
+/* verilator lint_on PINCONNECTEMPTY */
+
+ddr_arb #(.SAME_CLK(1'b1), .G_INFL(4)) ddr_arb
+(
+	.clk(CLK_SYS), .clk_sys(CLK_SYS),
+	.sr_we(sr_we), .sr_addr(sr_addr), .sr_din(sr_din), .sr_be(sr_be),
+	.g_rd(g_rd), .g_we(g_we), .g_addr(g_addr), .g_din(g_din), .g_be(g_be), .g_busy(g_busy), .g_dout(g_dout),
+	.g_dout_ready(g_dout_ready),
+	.a_rd(art_rd), .a_we(art_we), .a_burstcnt(art_burstcnt), .a_addr(art_addr), .a_din(art_din), .a_be(art_be),
+	.a_busy(art_busy), .a_dout(art_dout), .a_dout_ready(art_dout_ready),
+	.DDRAM_CLK(DDRAM_CLK), .DDRAM_BUSY(DDRAM_BUSY), .DDRAM_BURSTCNT(DDRAM_BURSTCNT), .DDRAM_ADDR(DDRAM_ADDR),
+	.DDRAM_DOUT(DDRAM_DOUT), .DDRAM_DOUT_READY(DDRAM_DOUT_READY), .DDRAM_RD(DDRAM_RD), .DDRAM_DIN(DDRAM_DIN),
+	.DDRAM_BE(DDRAM_BE), .DDRAM_WE(DDRAM_WE)
+);
 
 arcade_video #(256,24) arcade_video
 (
@@ -410,10 +505,27 @@ taitosj_dispatcher board
 
 	.in_ports(in_ports),
 	.ext_btn({ctl[16:14], ctl[8:6]}),
+	.steer_pos(steer_pos),
+	.steer_rev(status[28]),
+	.pedal(gas_lvl),
 
 	.ioctl_addr(ioctl_addr),
 	.ioctl_dout(ioctl_dout),
 	.ioctl_wr0(ioctl_wr & (ioctl_index == 8'd0)),
+
+	.ddr_byte_en(ddr_byte_en),
+	.ddr_byte_addr(ddr_byte_addr),
+	.ddr_byte_q(ddr_byte_q),
+	.ddr_byte_rdy(ddr_byte_rdy),
+	.ddr_ram_we(ddr_ram_we),
+	.ddr_ram_addr(ddr_ram_addr),
+	.ddr_ram_din(ddr_ram_din),
+	.ddr_ram_be(ddr_ram_be),
+	.ddr_ram_wbusy(ddr_ram_wbusy),
+	.ddr_row_req(ddr_row_req),
+	.ddr_row_addr(ddr_row_addr),
+	.ddr_row_q(ddr_row_q),
+	.ddr_row_rdy(ddr_row_rdy),
 
 	.crt_flip(status[22]),
 	.h_adj(status[40:37]),

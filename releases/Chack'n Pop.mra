@@ -1,0 +1,94 @@
+<misterromdescription>
+    <name>Chack'n Pop</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>yes</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Chack'n Pop</series>
+    <year>1983</year>
+    <manufacturer>Taito</manufacturer>
+    <category>Maze</category>
+
+    <setname>chaknpop</setname>
+    <parent>chaknpop</parent>
+    <mameversion>0289</mameversion>
+    <rbf>TaitoSJ</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="00,4F,7D">
+        <dip name="Coin A" bits="0,3" ids="9C/1C,8C/1C,7C/1C,6C/1C,5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,1C/7C,1C/8C" values="15,14,13,12,11,10,9,8,0,1,2,3,4,5,6,7"/>
+        <dip name="Coin B" bits="4,7" ids="9C/1C,8C/1C,7C/1C,6C/1C,5C/1C,4C/1C,3C/1C,2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,1C/7C,1C/8C" values="15,14,13,12,11,10,9,8,0,1,2,3,4,5,6,7"/>
+        <dip name="Bonus Life" bits="8,9" ids="80k and every 100k,60k and every 100k,40k and every 100k,20k and every 100k"/>
+        <dip name="Free Play" bits="10" ids="Off,On" values="1,0"/>
+        <dip name="Lives" bits="11,12" ids="6,3,2,1"/>
+        <dip name="Training/Difficulty" bits="13" ids="Off/Every 10 Min.,On/Every 7 Min." values="1,0"/>
+        <dip name="Flip Screen" bits="14" ids="Off,On" values="1,0"/>
+        <dip name="Cabinet" bits="15" ids="Upright,Cocktail"/>
+        <dip name="Language" bits="16" ids="English,Japanese"/>
+        <dip name="Demo Sounds" bits="17" ids="Off,On" values="1,0"/>
+        <dip name="Super Chack'n" bits="18" ids="pi,1st Chance" values="1,0"/>
+        <dip name="Endless (Cheat)" bits="19" ids="Off,On" values="1,0"/>
+        <dip name="Credit Info" bits="20" ids="Off,On"/>
+        <dip name="Show Year" bits="21" ids="Off,On"/>
+        <dip name="Infinite (Cheat)" bits="22" ids="Off,On" values="1,0"/>
+        <dip name="Coinage" bits="23" ids="1 Way,2 Way"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="chaknpop.zip">
+        <part crc="386fe1c8" name="ao4_01.ic28"/>
+        <part crc="5562a6a7" name="ao4_02.ic27"/>
+        <part crc="3e2f0a9c" name="ao4_03.ic26"/>
+        <part crc="5209c7d4" name="ao4_04.ic25"/>
+        <part crc="8720e024" name="ao4_05.ic3"/>
+        <part repeat="0xB000">00</part>
+        <part crc="9c78c24c" name="ao4_06.ic23"/>
+        <part repeat="0x800">00</part>
+        <part crc="9bf0e85f" name="ao4-11.ic96"/>
+        <part crc="954ce8fc" name="ao4-12.ic95"/>
+        <part repeat="0x9800">00</part>
+        <part crc="5575a021" name="ao4_08.ic14"/>
+        <part crc="ae687c18" name="ao4_07.ic15"/>
+        <part crc="757a723a" name="ao4_09.ic98"/>
+        <part crc="3e3fd608" name="ao4_10.ic97"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            03 00 00 00 FF FF FF 00 4F 7D FF FF 80 80 80 00
+            01 02 80 80 03 04 02 01 05 06 00 00 0B 0C 0A 09
+            0D 0E 00 00 00 00 11 12 13 14 16 15 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 08 08 02
+        </part>
+    </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            01 7F A0 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 84 49 00 1F 04 00
+            00 00 84 66 00 01 14 14
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="32"></nvram>
+
+    <remark>Chack'n Pop (Taito)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

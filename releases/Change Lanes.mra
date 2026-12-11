@@ -1,0 +1,92 @@
+<misterromdescription>
+    <name>Change Lanes</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Change Lanes</series>
+    <year>1983</year>
+    <manufacturer>Taito America</manufacturer>
+    <category>Maze</category>
+
+    <setname>changela</setname>
+    <parent>changela</parent>
+    <mameversion>0289</mameversion>
+    <rbf>TaitoSJ</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>horizontal</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>8-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Accelerate,Gear Shift,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="41,28,11,21">
+        <dip name="Steering Wheel Ratio" bits="0,2" ids="0,1,2,3,4,5,6,7"/>
+        <dip name="Demo Sounds" bits="3" ids="Off,On" values="1,0"/>
+        <dip name="Ignore Memory Failures" bits="4" ids="Off,On" values="1,0"/>
+        <dip name="Controls" bits="5" ids="Joystick,Steering Wheel" values="1,0"/>
+        <dip name="Diagnostic" bits="6" ids="Off,On" values="1,0"/>
+        <dip name="Players" bits="7" ids="1,2" values="1,0"/>
+        <dip name="Max Bonus Fuels" bits="8,9" ids="1,2,3,99" values="1,2,3,0"/>
+        <dip name="Game Difficulty" bits="10,11" ids="Very Easy,Easy,Medium,Hard"/>
+        <dip name="Traffic Difficulty" bits="12,13" ids="Very Easy,Easy,Medium,Hard"/>
+        <dip name="Land Collisions" bits="14" ids="Off (Cheat),On" values="1,0"/>
+        <dip name="Car Collision" bits="15" ids="Off (Cheat),On" values="1,0"/>
+        <dip name="Coin A" bits="20,23" ids="Free Play,2C/1C,2C/2C,1C/1C,2C/3C,2C/4C,1C/2C,2C/5C,2C/6C,1C/3C,2C/7C,1C/4C,1C/5C,1C/6C,1C/7C" values="0,9,10,1,11,12,2,13,14,3,15,4,5,6,7"/>
+        <dip name="Coin B" bits="16,19" ids="Free Play,2C/1C,2C/2C,1C/1C,2C/3C,2C/4C,1C/2C,2C/5C,2C/6C,1C/3C,2C/7C,1C/4C,1C/5C,1C/6C,1C/7C" values="0,9,10,1,11,12,2,13,14,3,15,4,5,6,7"/>
+        <dip name="Right Slot" bits="24" ids="On Right (Bottom) Counter,On Left (Top) Counter" values="1,0"/>
+        <dip name="Left Slot" bits="25" ids="On Right (Bottom) Counter,On Left (Top) Counter" values="1,0"/>
+        <dip name="Credits For Bonus" bits="26,28" ids="0,1,2,3,4,5,6,7"/>
+        <dip name="'King Of The World' Name Length" bits="30" ids="3 Letters,Long" values="1,0"/>
+        <dip name="'King Of The World' Name" bits="31" ids="Off,On" values="1,0"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="changela.zip">
+        <part crc="38530a60" name="cl25a"/>
+        <part crc="2fcf4a82" name="cl24a"/>
+        <part crc="08385891" name="cl23"/>
+        <part crc="796e0abd" name="cl22a"/>
+        <part crc="3668afb8" name="cl27"/>
+        <part crc="160d2bc7" name="cl44" offset="0x0" length="0x1000"/>
+        <part crc="01e3efca" name="cl7" offset="0x0" length="0x800"/>
+        <part repeat="0xA800">00</part>
+        <part crc="b70156ce" name="cl38a"/>
+        <part repeat="0x800">00</part>
+        <part crc="da4d6625" name="cl88"/>
+        <part repeat="0x9FE0">00</part>
+        <part crc="3fa9e4fa" name="cl100"/>
+        <part crc="67b27b9e" name="cl99"/>
+        <part crc="bffe4149" name="cl98"/>
+        <part crc="5abab8f9" name="cl97"/>
+        <part crc="41c0149d" name="cl111"/>
+        <part crc="ddf99926" name="cl113"/>
+        <part crc="01e3efca" name="cl7" offset="0x0" length="0x800"/>
+        <part repeat="0x800">00</part>
+        <part crc="4e53cdd0" name="cl9"/>
+        <part crc="9c0a7d28" name="cl46"/>
+        <part crc="160d2bc7" name="cl44" offset="0x0" length="0x1000"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            04 00 00 01 FF 3F FF 41 28 11 21 FF 80 80 80 00
+            01 02 03 80 00 14 16 13 16 00 12 11 05 06 00 00
+            04 03 00 00 00 00 00 00 00 15 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 08 08 01 09 01 0A 01
+        </part>
+    </rom>
+
+    <remark>Change Lanes (Taito America)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>

@@ -1,0 +1,75 @@
+<misterromdescription>
+    <name>Jump Kun</name>
+    <region>World</region>
+    <homebrew>no</homebrew>
+    <bootleg>no</bootleg>
+    <version></version>
+    <alternative></alternative>
+    <platform></platform>
+    <series>Jump Kun</series>
+    <year>1984</year>
+    <manufacturer>Kaneko</manufacturer>
+    <category>Maze</category>
+
+    <setname>jumpkun</setname>
+    <parent>jumpkun</parent>
+    <mameversion>0289</mameversion>
+    <rbf>TaitoSJ</rbf>
+    <about></about>
+
+    <resolution>15kHz</resolution>
+    <rotation>vertical (cw)</rotation>
+    <flip>yes</flip>
+
+    <players>2 (alternating)</players>
+    <joystick>4-way</joystick>
+    <special_controls></special_controls>
+    <num_buttons>2</num_buttons>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
+
+    <switches default="01">
+        <dip name="Coinage" bits="0,2" ids="2C/1C,1C/1C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C,1C/7C"/>
+        <dip name="Unknown" bits="3" ids="Off,On"/>
+        <dip name="Lives" bits="4" ids="2,4"/>
+        <dip name="Unknown" bits="5" ids="Off,On"/>
+        <dip name="Cabinet" bits="6" ids="Upright,Cocktail"/>
+        <dip name="Invincibility (Cheat)" bits="7" ids="Off,On"/>
+    </switches>
+
+    <!-- Index 0: ROM -->
+    <rom index="0" md5="none" zip="jumpkun.zip">
+        <part crc="b0eabe9f" name="pr1.5d.2764"/>
+        <part crc="d9240413" name="pr2.5c.2764"/>
+        <part crc="105e3fec" name="pr3.5b.2764"/>
+        <part crc="3a17ca88" name="pr4.5a.2764"/>
+        <part crc="1290f316" name="snd1.2732"/>
+        <part crc="ec5e4489" name="snd2.2732"/>
+        <part repeat="0xC000">00</part>
+        <part crc="e54a6fe6" name="8h.82s123.bin"/>
+        <part crc="624830d5" name="8l.82s123.bin"/>
+        <part crc="223a6990" name="8j.82s123.bin"/>
+        <part repeat="0x9FA0">00</part>
+        <part crc="8929abfd" name="obj1.1k.2764"/>
+        <part crc="c7bf5819" name="obj2.1m.2764"/>
+        <part crc="5eeec986" name="obj3.1n.2764"/>
+        <part crc="3c93d4ee" name="chr1.6d.2764"/>
+        <part crc="154fad33" name="chr2.6f.2764"/>
+        <part crc="25445f17" name="bsc2.3m.2764"/>
+        <part crc="39ca2c37" name="bsc1.3p.2764"/>
+    </rom>
+
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            07 91 00 00 F0 3F 3F 01 FE FF FF FF 80 80 80 00
+            80 80 80 80 11 16 13 14 00 00 00 00 03 04 02 01
+            05 06 00 00 0B 0C 0A 09 0D 0E 00 00 00 00 00 00
+            00 00 00 00 15 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 08 08 02
+        </part>
+    </rom>
+
+    <remark>Jump Kun (Prototype) (Kaneko)</remark>
+    <mratimestamp>20261030000000</mratimestamp>
+</misterromdescription>
